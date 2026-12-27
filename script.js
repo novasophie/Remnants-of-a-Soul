@@ -15,7 +15,7 @@ const icons = [
 ];
 
 // The address of your site. Replace the placeholder once your site is online.
-const siteUrl = "https://yourwebsite.com";
+const siteUrl = "https://novasophie.github.io/Remnants-of-a-Soul/";
 
 // The code other people paste into their own site to show your button and link it to yours
 const linkCode = `<a href="${siteUrl}"><img src="${siteUrl}/assets/button.gif" width="88" height="31" alt="Link me! button"></a>`;
