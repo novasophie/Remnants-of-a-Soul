@@ -6,27 +6,33 @@
 /* The page background, with the window centred on top of it */
 body {
   font-family: Galmuri11;
+  font-size: 10px;
   height: 100vh;
   display: flex;
   align-items: center;       /* centres the window vertically */
   justify-content: center;   /* centres the window horizontally */
-  background: #031929;       /* the colour visible around the window */
+  background-color: #031929;   /* the colour visible around the window */
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(133, 120, 133, 0.35) 0 4px,   /* the stripe, in the right sidebar's colour */
+    transparent 4px 14px              /* the gap between stripes */
+  );
 }
 
 
 /* ---------- WINDOW (the framed box) ---------- */
 
-/* The window: the frame is drawn with background strips, and the content sits inside the padding */
+/* The window: the striped frame, with three boxes and two stitch dividers inside it */
 .layout {
   display: grid;
-  grid-template-columns: 25% 1fr 25%;
+  grid-template-columns: 25% 15px 1fr 15px 25%;   /* sidebar | divider | content | divider | sidebar */
   grid-template-rows: 1fr;
   width: 80vw;
   max-width: 1000px;
   height: 80vh;
   max-height: 700px;
 
-  padding: 10px;                 /* the frame's thickness, the content sits inside it */
+  padding: 10px;                 /* the frame's thickness, the boxes sit inside it */
 
   /* Four frame strips: top, bottom, left, right */
   background-image:
@@ -36,42 +42,84 @@ body {
     url("stripe-vertical.gif");  /* right */
   background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
   background-position: top left, bottom left, top left, top right;
-  background-size: auto 10px, auto 10px, 10px auto, 10px auto;   /* 20px = frame thickness */
+  background-size: auto 10px, auto 10px, 10px auto, 10px auto;   /* 10px = frame thickness */
   image-rendering: pixelated;    /* keeps pixel art sharp */
 }
 
 
-/* ---------- LEFT SIDEBAR ---------- */
+/* ---------- LEFT SIDEBAR (box 1) ---------- */
 
 .sidebar {
   grid-column: 1;
   grid-row: 1;
-  background: #033860;
-  color: rgb(255, 255, 255);
+  background: #857885;           /* same colour as the right sidebar */
+  color: #033860;                /* the old sidebar colour, used for the words */
   padding: 20px;
+
+  /* Box border: one green line, 9px thick, drawn inside the edge */
+  box-shadow: inset 0 0 0 9px #033860;   /* same colour as the left sidebar's words */
 }
 .sidebar h2 { margin-bottom: 20px; }
+
+/* The cat GIF at the top of the left sidebar. The whole picture is the link. */
+.sidebar a.site-logo {
+  display: block;
+  text-align: center;            /* centres the picture across the sidebar */
+  padding: 0;                    /* no padding, so the clickable area is just the picture */
+  margin-bottom: 20px;
+  background: none;              /* no coloured box behind it */
+  border-radius: 0;
+  text-shadow: none;
+}
+.sidebar a.site-logo:hover { background: none; }   /* no hover box behind the cat */
+.site-logo img {
+  display: block;
+  width: 55%;                    /* how big the cat is, as a share of the sidebar width (lower = smaller) */
+  max-width: 100%;               /* never wider than the sidebar */
+  height: auto;
+  margin: 0 auto;                /* centres the picture in its line */
+  image-rendering: pixelated;    /* keeps the pixel art sharp */
+}
 .sidebar a {
   display: block;
-  color: #857885;
+  color: #033860;                /* the links use the same colour as the heading */
   text-decoration: none;
   padding: 10px;
   border-radius: 6px;
+  margin-bottom: 8px;
+  font-weight: bold;             /* thicker letters */
+  text-shadow: 1px 0 0 currentColor;   /* a second copy shifted right, for extra thickness */
+  background: #7c8781;           /* slightly greyish version of the hover colour, shown even when not selected */
 }
 .sidebar a:hover { background: #AFD0BF; }
 .sidebar a.active { background: #AFD0BF; }
 
 
-/* ---------- CENTRE CONTENT ---------- */
+/* ---------- VERTICAL STITCH DIVIDERS (between the boxes) ---------- */
+
+.divider {
+  grid-row: 1;
+  background: url("stitch-vertical.gif") repeat-y center / 15px auto;   /* repeats the GIF down the full height */
+  image-rendering: pixelated;
+}
+.divider-left  { grid-column: 2; }
+.divider-right { grid-column: 4; }
+
+
+/* ---------- CENTRE CONTENT (box 2) ---------- */
 
 .content {
+  color: #033860;     
   background: #087CA7;
   position: relative;        /* lets the dots sit inside this area */
   z-index: 0;                /* keeps the dots behind the text */
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 1;
   padding: 30px;
   overflow-y: auto;          /* scrolls if the content is taller than the window */
+
+  /* Box border: one green line, 9px thick, drawn inside the edge */
+  box-shadow: inset 0 0 0 9px #033860;   /* same colour as the left sidebar's words */
 }
 
 .dot {
@@ -84,19 +132,126 @@ body {
 }
 
 
-/* ---------- RIGHT SIDEBAR ---------- */
+/* ---------- RIGHT SIDEBAR (box 3) ---------- */
 
 .rightbar {
-  grid-column: 3;
+  grid-column: 5;
   grid-row: 1;
   background: #857885;
+  color: #033860;     
   padding: 15px;
   display: flex;
-  flex-direction: column;    /* stacks the icons vertically */
-  align-items: center;
+  flex-direction: column;    /* stacks the scrolling part above the copyright */
+  align-items: flex-start;   /* lines every icon up on the same left edge */
   gap: 20px;
+  overflow: hidden;          /* nothing spills outside the box */
+
+  /* Box border: one green line, 9px thick, drawn inside the edge */
+  box-shadow: inset 0 0 0 9px #033860;   /* same colour as the left sidebar's words */
 }
-.rightbar a { font-size: 26px; text-decoration: none; }
+
+/* The scrolling part: boxes and links go up and out of view here, and fade out at the bottom */
+.rightbar-scroll {
+  flex: 1;                       /* takes all the space the copyright doesn't use */
+  min-height: 0;                 /* lets it shrink, so it scrolls instead of growing */
+  width: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  scrollbar-width: none;         /* hides the scrollbar in Firefox */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);   /* fades the bottom 40px */
+}
+.rightbar-scroll::-webkit-scrollbar { display: none; }   /* hides the scrollbar in Chrome and Edge */
+/* Right sidebar links: same size and height as the left sidebar's links */
+.sidebar a,
+.rightbar a {
+  font-size: inherit;            /* same size as the normal text */
+  line-height: 1.6;              /* same line height, so the boxes are the same height */
+}
+.rightbar a {
+  display: block;
+  color: #033860;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* The Instagram picture next to its link. It is not inside the link, so it isn't clickable. */
+.icon-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-row img {
+  width: 1.6em;                  /* same height as the text line */
+  height: 1.6em;
+}
+
+/* The contact box: its own border, with room above and beneath it for more boxes */
+.contact-box,
+.link-box {
+  width: 100%;                   /* full width of the right sidebar */
+  padding: 12px;
+  box-shadow: inset 0 0 0 3px #033860;   /* a thinner border than the outer boxes */
+}
+.contact-box h2,
+.link-box h2 { margin-bottom: 12px; }
+
+/* The "Link me!" button: 88 x 31 pixels, the standard web button size */
+.link-button {
+  display: block;
+  width: 88px;
+  height: 31px;
+  image-rendering: pixelated;    /* keeps the pixel art sharp */
+}
+
+/* The code box under the button, which people copy from */
+.link-box p { margin-top: 10px; }
+.link-code {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px;
+  border: none;
+  resize: none;
+  background: #AFD0BF;
+  color: #033860;
+  font-family: inherit;
+  font-size: 8px;
+}
+
+/* Copyright line at the bottom of the right sidebar */
+.copyright {
+  flex-shrink: 0;                /* never shrinks, so it always stays visible at the bottom */
+  align-self: center;            /* keeps it centred, since the icons are left-aligned */
+  font-size: 8px;
+  color: #033860;
+  text-align: center;
+}
+
+
+/* ---------- HOMEPAGE BLOCKS (boxes of content inside the centre) ---------- */
+
+/* A block is one box of content. Blocks stack from top to bottom. */
+.block {
+  padding: 12px;
+  margin-bottom: 16px;
+  box-shadow: inset 0 0 0 3px #033860;   /* a thinner border, like the contact box */
+}
+.block h2 { margin-bottom: 8px; }
+
+/* Blocks placed in this row sit side by side and share the width equally */
+.block-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.block-row .block {
+  flex: 1;                       /* each block takes half the row */
+  margin-bottom: 0;              /* the row already adds the space below */
+}
 
 
 /* ---------- MENU ICON (narrow screens only) ---------- */
@@ -118,6 +273,11 @@ body {
   }
   .content {
     grid-column: 1;
+  }
+
+  /* No dividers on small screens */
+  .divider {
+    display: none;
   }
 
   /* Hide the right sidebar on small screens */
