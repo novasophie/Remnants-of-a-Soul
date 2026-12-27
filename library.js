@@ -188,3 +188,8 @@ overlay.addEventListener("click", event => {
 
 // Build the shelves on the page that has loaded
 buildShelves();
+
+
+// Build the shelves again once the whole page (styles and images) has loaded.
+// On a first visit the shelves were measured before the styles were ready, so the books came out too small.
+window.addEventListener("load", () => buildShelves());
