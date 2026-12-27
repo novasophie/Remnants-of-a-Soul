@@ -28,9 +28,10 @@
     <main class="content">
 
       <!-- BLOCK: the pictures from the printer camera. script.js fills this list from assets/prints/index.json -->
-      <section class="block">
+      <section class="block checker-box">
         <h2>My 3d prints</h2>
         <p>A picture from my X2D printer every hour, newest first.</p>
+        <p id="next-print" class="next-print">Next picture: checking...</p>
         <div class="print-gallery" id="print-gallery"><p>Loading the pictures...</p></div>
       </section>
 
@@ -67,7 +68,7 @@
   </div>
 
   <!-- Loads the page-building code, at the end so the elements exist first -->
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
   <script src="library.js?v=8"></script>
 </body>
 </html>

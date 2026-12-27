@@ -1,3 +1,4 @@
+
 // 1. The pages: add, rename or remove a page here and every file updates
 const pages = [
   { file: "home.html",      name: "Home" },
@@ -113,9 +114,45 @@ window.addEventListener("popstate", () => {
 });
 
 // 9. The "My 3d prints" page: list the pictures from assets/prints/index.json, newest first
+let countdownTimer = null;       // the one clock that counts down on the print page
+
+// The countdown: reads assets/prints/next.json, which the capture script writes after each picture
+async function showNextPrint() {
+  clearInterval(countdownTimer);
+  const box = document.getElementById("next-print");
+  if (!box) return;
+
+  let next;
+  try {
+    const response = await fetch("assets/prints/next.json");
+    if (!response.ok) throw new Error("No time yet");
+    next = new Date((await response.json()).next);
+    if (isNaN(next)) throw new Error("Bad time");
+  } catch (error) {
+    box.textContent = "The next picture time is not known yet.";
+    return;
+  }
+
+  const tick = () => {
+    if (!box.isConnected) { clearInterval(countdownTimer); return; }   // the page was left
+    const total = Math.max(0, Math.floor((next - Date.now()) / 1000));
+    if (total === 0) {
+      box.textContent = "The next picture is being taken now.";
+      return;
+    }
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    box.textContent = `Next picture in ${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+
 async function buildPrintGallery() {
   const gallery = document.getElementById("print-gallery");
   if (!gallery) return;
+  showNextPrint();
 
   try {
     const response = await fetch("assets/prints/index.json");
