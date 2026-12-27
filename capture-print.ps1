@@ -50,16 +50,24 @@ $name   = (Get-Date -Format "yyyy-MM-dd_HH-mm") + ".jpg"
 $target = Join-Path $printsFolder $name
 $arguments = "-y -rtsp_transport tcp -tls_verify 0 -i `"$url`" -frames:v 1 -q:v 3 -update 1 `"$target`""
 
-$process = Start-Process -FilePath $ffmpeg -ArgumentList $arguments -NoNewWindow -PassThru -RedirectStandardError $errorFile
-if (-not $process.WaitForExit(60000)) {
-    $process.Kill()
-    Write-Log "The camera did not answer within 60 seconds"
-    exit 1
+# Up to three tries. A try that gets no answer in 45 seconds is tried again after a minute.
+# (The hourly task stops any run that goes past 5 minutes, so the tries together must stay under that.)
+$attempts = 3
+$taken = $false
+for ($try = 1; $try -le $attempts -and -not $taken; $try++) {
+    if (Test-Path $target) { Remove-Item $target -Force }
+    $process = Start-Process -FilePath $ffmpeg -ArgumentList $arguments -NoNewWindow -PassThru -RedirectStandardError $errorFile
+    if (-not $process.WaitForExit(45000)) {
+        $process.Kill()
+        Write-Log "Try $try of $attempts : the camera did not answer within 45 seconds"
+    } elseif (Test-Path $target) {
+        $taken = $true
+    } else {
+        Write-Log "Try $try of $attempts : the picture failed, see ffmpeg-error.txt"
+    }
+    if (-not $taken -and $try -lt $attempts) { Start-Sleep -Seconds 60 }
 }
-if (-not (Test-Path $target)) {
-    Write-Log "The picture failed, see ffmpeg-error.txt"
-    exit 1
-}
+if (-not $taken) { Write-Log "No picture after $attempts tries"; exit 1 }
 Write-Log "Saved $name"
 
 # 3. Update the list the website reads: newest picture first
