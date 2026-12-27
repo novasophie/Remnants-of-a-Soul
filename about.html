@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 
   <!-- Our stylesheet for the whole site -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=14">
 
   <title>About - Remnants of a Soul</title>
 </head>
@@ -18,7 +18,7 @@
   <!-- The window: a framed box in the middle of the background -->
   <div class="layout">
 
-    <!-- LEFT SIDEBAR: page links (filled by script.js) -->
+    <!-- LEFT SIDEBAR: page links and the cat (filled by script.js) -->
     <nav class="sidebar" id="sidebar"></nav>
 
     <!-- DIVIDER: vertical stitch strip between the left sidebar and the content -->
@@ -26,8 +26,32 @@
 
     <!-- CENTRE: the page's own content -->
     <main class="content">
-      <h1>About</h1>
-      <p>Some text about me.</p>
+
+      <!-- Two columns: a narrow box on the left, the autobiography on the right -->
+      <div class="about-row">
+
+        <!-- LEFT: picture and personal information (placeholders for now) -->
+        <section class="block about-side">
+          <h2>About me</h2>
+          <!-- The picture: assets/blackcat.jpg, shown as a square -->
+          <img class="about-picture" src="assets/blackcat.jpg" alt="A black cat">
+          <ul class="info-list">
+            <li>Gender: placeholder</li>
+            <li>Age: placeholder</li>
+            <li>Location: placeholder</li>
+            <li>Languages: placeholder</li>
+            <li>Hobbies: placeholder</li>
+          </ul>
+        </section>
+
+        <!-- RIGHT: the autobiography (placeholder text for now) -->
+        <section class="block about-main">
+          <h2>Autobiography</h2>
+          <p>Placeholder: the first part of my autobiography goes here.</p>
+          <p>Placeholder: the second part of my autobiography goes here.</p>
+        </section>
+
+      </div>
     </main>
 
     <!-- DIVIDER: vertical stitch strip between the content and the right sidebar -->
@@ -38,7 +62,30 @@
 
   </div>
 
-  <!-- Loads the page-building and dot-drawing code, at the end so the elements exist first -->
-  <script src="script.js"></script>
+  <!-- The overlay: the greyed-out background and the open book in the centre -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loads the page-building code, at the end so the elements exist first -->
+  <script src="script.js?v=5"></script>
+  <script src="library.js?v=8"></script>
 </body>
 </html>

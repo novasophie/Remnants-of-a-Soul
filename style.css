@@ -4,9 +4,20 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* The page background, with the window centred on top of it */
+/* The colour behind everything, so a page change never shows white */
+html {
+  background-color: #031929;
+}
+
+/* script.js adds the class "ready" once the sidebars are built, so an empty page never flashes */
+body:not(.ready) {
+  visibility: hidden;
+}
+
 body {
   font-family: Galmuri11;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: bold;           /* thicker letters for easier reading */
   height: 100vh;
   display: flex;
   align-items: center;       /* centres the window vertically */
@@ -36,10 +47,10 @@ body {
 
   /* Four frame strips: top, bottom, left, right */
   background-image:
-    url("stripe.gif"),           /* top */
-    url("stripe.gif"),           /* bottom */
-    url("stripe-vertical.gif"),  /* left */
-    url("stripe-vertical.gif");  /* right */
+    url("assets/stripe.gif"),           /* top */
+    url("assets/stripe.gif"),           /* bottom */
+    url("assets/stripe-vertical.gif"),  /* left */
+    url("assets/stripe-vertical.gif");  /* right */
   background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
   background-position: top left, bottom left, top left, top right;
   background-size: auto 10px, auto 10px, 10px auto, 10px auto;   /* 10px = frame thickness */
@@ -68,10 +79,11 @@ body {
   padding: 0;                    /* no padding, so the clickable area is just the picture */
   margin-bottom: 20px;
   background: none;              /* no coloured box behind it */
+  box-shadow: none;              /* no bevel around it */
   border-radius: 0;
   text-shadow: none;
 }
-.sidebar a.site-logo:hover { background: none; }   /* no hover box behind the cat */
+.sidebar a.site-logo:hover { background: none; box-shadow: none; }   /* no hover box or bevel behind the cat */
 .site-logo img {
   display: block;
   width: 55%;                    /* how big the cat is, as a share of the sidebar width (lower = smaller) */
@@ -85,21 +97,37 @@ body {
   color: #033860;                /* the links use the same colour as the heading */
   text-decoration: none;
   padding: 10px;
-  border-radius: 6px;
+  border-radius: 0;              /* square corners, like a classic Mac button */
   margin-bottom: 8px;
   font-weight: bold;             /* thicker letters */
   text-shadow: 1px 0 0 currentColor;   /* a second copy shifted right, for extra thickness */
-  background: #7c8781;           /* slightly greyish version of the hover colour, shown even when not selected */
+  background-color: #7c8781;     /* the button's face colour */
+  background-image: conic-gradient(   /* the same fine dither pattern as the boxes */
+    rgba(3, 56, 96, 0.12) 25%, transparent 0 50%,
+    rgba(3, 56, 96, 0.12) 0 75%, transparent 0
+  );
+  background-size: 4px 4px;
+  box-shadow:                    /* raised bevel: light top and left, dark bottom and right, outline */
+    inset 2px 2px 0 #AFD0BF,
+    inset -2px -2px 0 #033860,
+    0 0 0 2px #033860;
 }
-.sidebar a:hover { background: #AFD0BF; }
-.sidebar a.active { background: #AFD0BF; }
+/* Hovered or selected: the button looks pressed in, with the bevel reversed */
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: #AFD0BF;
+  box-shadow:
+    inset 2px 2px 0 #033860,
+    inset -2px -2px 0 #AFD0BF,
+    0 0 0 2px #033860;
+}
 
 
 /* ---------- VERTICAL STITCH DIVIDERS (between the boxes) ---------- */
 
 .divider {
   grid-row: 1;
-  background: url("stitch-vertical.gif") repeat-y center / 15px auto;   /* repeats the GIF down the full height */
+  background: url("assets/stitch-vertical.gif") repeat-y center / 15px auto;   /* repeats the GIF down the full height */
   image-rendering: pixelated;
 }
 .divider-left  { grid-column: 2; }
@@ -110,27 +138,22 @@ body {
 
 .content {
   color: #033860;     
-  background: #087CA7;
+  background-color: #087CA7;
+  background-image: repeating-linear-gradient(   /* diagonal lines, from upper right to lower left */
+    135deg,
+    rgba(133, 120, 133, 0.4) 0 2px,    /* the line, in the sidebars' colour */
+    transparent 2px 14px               /* the gap between the lines */
+  );
   position: relative;        /* lets the dots sit inside this area */
   z-index: 0;                /* keeps the dots behind the text */
   grid-column: 3;
   grid-row: 1;
-  padding: 30px;
+  padding: 21px;             /* 9px less than before, because the border now takes 9px */
   overflow-y: auto;          /* scrolls if the content is taller than the window */
 
-  /* Box border: one green line, 9px thick, drawn inside the edge */
-  box-shadow: inset 0 0 0 9px #033860;   /* same colour as the left sidebar's words */
+  /* Box border: a real border, so the scrolling content slides underneath it and never over it */
+  border: 9px solid #033860;   /* same colour as the left sidebar's words */
 }
-
-.dot {
-  position: absolute;
-  border-radius: 50%;
-  background: #090955;
-  opacity: 0.2;
-  pointer-events: none;      /* clicks go through the dots */
-  z-index: -1;               /* behind the text */
-}
-
 
 /* ---------- RIGHT SIDEBAR (box 3) ---------- */
 
@@ -190,14 +213,49 @@ body {
 }
 
 /* The contact box: its own border, with room above and beneath it for more boxes */
+/* The contact and link boxes in the right sidebar: the same retro look as the homepage boxes */
 .contact-box,
 .link-box {
   width: 100%;                   /* full width of the right sidebar */
   padding: 12px;
-  box-shadow: inset 0 0 0 3px #033860;   /* a thinner border than the outer boxes */
+  background-color: #857885;
+  background-image: conic-gradient(   /* the same fine dither pattern as the homepage boxes */
+    rgba(3, 56, 96, 0.12) 25%, transparent 0 50%,
+    rgba(3, 56, 96, 0.12) 0 75%, transparent 0
+  );
+  background-size: 4px 4px;
+  box-shadow:                    /* raised bevel: light top and left, dark bottom and right, outline */
+    inset 2px 2px 0 #AFD0BF,
+    inset -2px -2px 0 #033860,
+    0 0 0 2px #033860;
 }
+
+/* Their title bars: a striped strip across the top, with a close box */
 .contact-box h2,
-.link-box h2 { margin-bottom: 12px; }
+.link-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -12px -12px 12px;      /* stretches the bar to the edges of the box */
+  padding: 4px 8px;
+  color: #033860;
+  background: repeating-linear-gradient(
+    to bottom, #AFD0BF 0 1px, #857885 1px 2px   /* the pinstripes */
+  );
+  border-bottom: 2px solid #033860;
+}
+.contact-box h2::before,
+.link-box h2::before {           /* the close box at the start of the title bar */
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background: #857885;
+  box-shadow:
+    inset 2px 2px 0 #AFD0BF,
+    inset -2px -2px 0 #033860,
+    0 0 0 1px #033860;
+}
 
 /* The "Link me!" button: 88 x 31 pixels, the standard web button size */
 .link-button {
@@ -205,6 +263,352 @@ body {
   width: 88px;
   height: 31px;
   image-rendering: pixelated;    /* keeps the pixel art sharp */
+}
+
+/* ---------- ABOUT PAGE (two columns: a narrow side box and a wide main box) ---------- */
+
+/* The two columns sit side by side, top edges level */
+.about-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.about-side {
+  flex: 0 0 35%;                 /* the narrow box on the left */
+  margin-bottom: 0;
+}
+.about-main {
+  flex: 1;                       /* the wide box on the right takes the rest */
+  margin-bottom: 0;
+}
+
+/* The picture in the side box, cropped to a square */
+.about-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;           /* a square */
+  object-fit: cover;             /* crops the picture to fill the square */
+  margin-bottom: 12px;
+  border: 2px solid #033860;
+}
+
+/* The personal information list in the side box */
+.info-list {
+  list-style: none;
+  line-height: 1.8;
+}
+
+/* On narrow screens the two columns stack, one above the other */
+@media (max-width: 700px) {
+  .about-row {
+    flex-direction: column;
+  }
+  .about-side {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ---------- LIBRARY PAGE (the bookshelf) ---------- */
+
+/* The sign at the top left of the library */
+.library-sign {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #AFD0BF;
+  background: #033860;
+  box-shadow:                    /* raised bevel: light top and left, dark bottom and right, outline */
+    inset 2px 2px 0 #087CA7,
+    inset -2px -2px 0 #857885,
+    0 0 0 2px #033860;
+}
+
+/* The shelf box: no extra space below, so the planks sit at the bottom */
+.shelf-box {
+  margin-bottom: 0;
+  position: relative;            /* the checkers below sit inside this box */
+  isolation: isolate;            /* keeps the checkers behind the books, inside this box only */
+}
+
+/* The fading checkered pattern, only inside the shelf box, like the welcome box */
+.shelf-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;                   /* behind the books */
+  pointer-events: none;
+  background: conic-gradient(
+    rgba(3, 56, 96, 0.25) 25%, transparent 0 50%,
+    rgba(3, 56, 96, 0.25) 0 75%, transparent 0
+  ) 0 0 / 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);   /* fades out towards the bottom */
+}
+
+/* One row of five books, standing on a plank */
+.shelf-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);   /* five equal columns, however wide the window is */
+  gap: 10px;
+  align-items: end;              /* the books stand on the bottom of the row */
+  padding-top: 12px;
+}
+
+/* The plank the books stand on */
+.plank {
+  height: 12px;
+  margin-bottom: 22px;           /* the gap before the next row */
+  background: #7c8781;
+  box-shadow:
+    inset 2px 2px 0 #AFD0BF,
+    inset -2px -2px 0 #033860,
+    0 0 0 1px #033860;
+}
+
+/* A book: its front (cover) and back (notes) sit on top of each other and flip */
+.book {
+  position: relative;
+  aspect-ratio: 3 / 4;           /* the proportions of a book cover */
+  perspective: 600px;            /* gives the turn a 3D look */
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.book:hover {
+  transform: scale(1.1);         /* the book grows a little when the mouse is over it */
+  z-index: 1;                    /* keeps the grown book above its neighbours */
+}
+.book:focus-visible {
+  outline: 2px dashed #AFD0BF;   /* shows which book has the keyboard focus */
+  outline-offset: 2px;
+}
+.book-inner {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.book.flipped .book-inner { transform: rotateY(180deg); }
+
+.book-front,
+.book-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-align: center;
+  font-size: 11px;
+  overflow: hidden;
+  backface-visibility: hidden;   /* hides the back of each side while it is turned away */
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 1px #033860;
+}
+.book-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fills the cover, cropping the edges if needed */
+}
+.book-back {
+  transform: rotateY(180deg);    /* the notes face the other way */
+  background: #AFD0BF;
+  color: #033860;
+}
+
+/* The grey overlay, with the open book in the centre */
+.book-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(60, 60, 60, 0.7);   /* the greyed-out background */
+  transition: opacity 0.3s ease 0.5s;  /* on closing, waits until the book has folded and shrunk */
+}
+.book-overlay[hidden] { display: none; }   /* hides the overlay when it is closed */
+.book-overlay.fading { opacity: 0; }       /* fades the grey out while the book closes */
+
+/* Holds the open book, the X above it and the bookmarks below it */
+.spread-stage {
+  position: relative;
+  width: min(560px, 88vw);
+}
+
+/* The open book: two pages side by side, cover on the left and notes on the right */
+.book-spread {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;           /* two book pages side by side */
+  perspective: 1200px;           /* gives the turning cover a 3D look */
+}
+
+/* The notes page, on the right: ruled paper, with the page edges stacked under it */
+.page-notes {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 22px 22px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 20px;             /* matches the ruled lines below, so text sits on them */
+  text-align: left;
+  color: #033860;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 19px, rgba(3, 56, 96, 0.22) 19px 20px),
+    #EEF5F0;
+  box-shadow:
+    1px 1px 0 1px #033860,
+    3px 3px 0 0 #EEF5F0,
+    4px 4px 0 1px #033860,
+    6px 6px 0 0 #EEF5F0,
+    7px 7px 0 1px #033860;
+}
+
+/* The spine, a dark strip down the middle of the book */
+.book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 8px;
+  margin-left: -4px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.35));
+}
+
+/* Bookmarks: ribbons with a forked end, hanging out of the bottom of the book */
+.bookmark {
+  position: absolute;
+  bottom: -30px;
+  width: 14px;
+  height: 44px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: inset 0 0 0 1px #033860;
+}
+.bm-teal   { left: 62%; background: #087CA7; }
+.bm-mauve  { left: 74%; height: 36px; background: #857885; }
+.bm-mint   { left: 86%; bottom: -24px; height: 32px; background: #AFD0BF; }
+
+/* The cover: it turns around the middle of the book, from the right side over to the left */
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+}
+.leaf-front,
+.leaf-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  font-size: 11px;
+  overflow: hidden;
+  backface-visibility: hidden;   /* hides the side that is turned away */
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 1px #033860;
+}
+.leaf-front img,
+.leaf-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fills the cover, cropping the edges if needed */
+}
+.leaf-back { transform: rotateY(180deg); }   /* the back of the cover reads the right way round */
+
+/* The X, above the top right corner of the book */
+.overlay-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  color: #AFD0BF;
+  background: #033860;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    inset 2px 2px 0 #087CA7,
+    inset -2px -2px 0 #857885,
+    0 0 0 2px #033860;
+}
+.overlay-close:hover { color: #033860; background: #AFD0BF; }
+
+/* The hint under the sign: its own space, so the shelf never covers it */
+.shelf-hint {
+  position: relative;
+  z-index: 2;
+  margin: 12px 0 14px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* The welcome box at the top of the homepage */
+.welcome-box {
+  position: relative;            /* the checkers below sit inside this box */
+  isolation: isolate;            /* keeps the checkers behind the text, inside this box only */
+  text-align: center;
+}
+
+/* The fading checkered pattern for the home page boxes (add the class checker-box to a block) */
+.checker-box {
+  position: relative;            /* the checkers below sit inside this box */
+  isolation: isolate;            /* keeps the checkers behind the text, inside this box only */
+}
+.checker-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;                   /* behind the text */
+  pointer-events: none;
+  background: conic-gradient(
+    rgba(3, 56, 96, 0.25) 25%, transparent 0 50%,
+    rgba(3, 56, 96, 0.25) 0 75%, transparent 0
+  ) 0 0 / 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);   /* fades out towards the bottom */
+}
+
+/* The fading checkered pattern, only inside the welcome box */
+.welcome-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;                      /* covers the whole welcome box */
+  z-index: -1;                   /* behind the text */
+  pointer-events: none;          /* clicks go through the pattern */
+  background: conic-gradient(
+    rgba(3, 56, 96, 0.25) 25%, transparent 0 50%,
+    rgba(3, 56, 96, 0.25) 0 75%, transparent 0
+  ) 0 0 / 24px 24px;             /* the size of one checker square pair */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);   /* fades out towards the bottom */
+}
+.welcome-title {
+  font-size: 32px;
+  color: #AFD0BF;                /* light mint, from the palette */
+  text-shadow: 3px 3px 0 #033860;   /* a dark pixel shadow behind the letters */
+  margin-bottom: 12px;
 }
 
 /* The code box under the button, which people copy from */
@@ -219,14 +623,14 @@ body {
   background: #AFD0BF;
   color: #033860;
   font-family: inherit;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 /* Copyright line at the bottom of the right sidebar */
 .copyright {
   flex-shrink: 0;                /* never shrinks, so it always stays visible at the bottom */
   align-self: center;            /* keeps it centred, since the icons are left-aligned */
-  font-size: 8px;
+  font-size: 11px;
   color: #033860;
   text-align: center;
 }
@@ -234,13 +638,47 @@ body {
 
 /* ---------- HOMEPAGE BLOCKS (boxes of content inside the centre) ---------- */
 
-/* A block is one box of content. Blocks stack from top to bottom. */
+/* A block is one box of content, styled like a classic Mac window.
+   Blocks stack from top to bottom. */
 .block {
   padding: 12px;
   margin-bottom: 16px;
-  box-shadow: inset 0 0 0 3px #033860;   /* a thinner border, like the contact box */
+  background-color: #857885;     /* the window's body colour */
+  background-image: conic-gradient(   /* a fine dithered checker pattern over the colour */
+    rgba(3, 56, 96, 0.12) 25%, transparent 0 50%,
+    rgba(3, 56, 96, 0.12) 0 75%, transparent 0
+  );
+  background-size: 4px 4px;      /* the size of one dither check */
+  box-shadow:
+    inset 2px 2px 0 #AFD0BF,     /* light bevel on the top and left */
+    inset -2px -2px 0 #033860,   /* dark bevel on the bottom and right */
+    0 0 0 2px #033860;           /* outer outline */
 }
-.block h2 { margin-bottom: 8px; }
+
+/* The title bar: a striped strip across the top, with a close box, like a Mac window */
+.block h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -12px -12px 10px;      /* stretches the bar to the edges of the box */
+  padding: 4px 8px;
+  color: #033860;
+  background: repeating-linear-gradient(
+    to bottom, #AFD0BF 0 1px, #857885 1px 2px   /* the pinstripes */
+  );
+  border-bottom: 2px solid #033860;
+}
+.block h2::before {              /* the close box at the start of the title bar */
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background: #857885;
+  box-shadow:
+    inset 2px 2px 0 #AFD0BF,
+    inset -2px -2px 0 #033860,
+    0 0 0 1px #033860;
+}
 
 /* Blocks placed in this row sit side by side and share the width equally */
 .block-row {
@@ -251,6 +689,32 @@ body {
 .block-row .block {
   flex: 1;                       /* each block takes half the row */
   margin-bottom: 0;              /* the row already adds the space below */
+}
+
+
+/* ---------- SIDEBAR CHECKER PATTERN (faded, top to bottom) ---------- */
+
+/* Both sidebars hold the checkers inside their own box */
+.sidebar,
+.rightbar {
+  position: relative;
+  isolation: isolate;            /* keeps the checkers behind the links and text */
+}
+
+/* The same fading checkers as the welcome box: strong at the top, gone at the bottom */
+.sidebar::before,
+.rightbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;                      /* covers the whole sidebar */
+  z-index: -1;                   /* behind the links and text */
+  pointer-events: none;          /* clicks go through the pattern */
+  background: conic-gradient(
+    rgba(3, 56, 96, 0.25) 25%, transparent 0 50%,
+    rgba(3, 56, 96, 0.25) 0 75%, transparent 0
+  ) 0 0 / 24px 24px;             /* the size of one checker square pair */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);   /* fades out towards the bottom */
 }
 
 
@@ -307,7 +771,7 @@ body {
 
   .menu-icon {
     display: block;
-    font-size: 14px;
+    font-size: 16px;
     text-align: center;
     margin-bottom: 20px;
   }
@@ -323,4 +787,41 @@ body {
   .sidebar:hover > a {
     opacity: 1;
   }
+}
+/* The miniature shelf: the book of the week on the home page (see the mini-shelf in home.html).
+   It keeps the same book, plank and animations as the library shelf, but shrinks to one book. */
+.mini-shelf { padding: 8px 0 4px; }
+.mini-shelf .shelf-row {
+  grid-template-columns: 1fr;    /* a single book in the row */
+  max-width: 120px;
+  margin: 0 auto;
+  gap: 0;
+}
+.mini-shelf .plank { max-width: 120px; margin: 0 auto; }
+
+/* The three boxes on the home page (book of the week, print of the week, diary) use smaller text */
+.checker-box,
+.checker-box h2 {
+  font-size: 10px;
+}
+
+/* The "My 3d prints" page: the pictures from the printer camera */
+.print-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.print-item { margin: 0; }
+.print-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 3px solid #033860;
+  background: #031929;
+}
+.print-item figcaption {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 11px;
 }

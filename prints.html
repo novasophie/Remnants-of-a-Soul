@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character set and responsive scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Pixel font (Galmuri), loaded from the web before our own stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+
+  <!-- Our stylesheet for the whole site -->
+  <link rel="stylesheet" href="style.css?v=14">
+
+  <title>My 3d prints - Remnants of a Soul</title>
+</head>
+<body>
+
+  <!-- The window: a framed box in the middle of the background -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR: page links and the cat (filled by script.js) -->
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <!-- DIVIDER: vertical stitch strip between the left sidebar and the content -->
+    <div class="divider divider-left"></div>
+
+    <!-- CENTRE: the page's own content -->
+    <main class="content">
+
+      <!-- BLOCK: the pictures from the printer camera. script.js fills this list from assets/prints/index.json -->
+      <section class="block">
+        <h2>My 3d prints</h2>
+        <p>A picture from my X2D printer every hour, newest first.</p>
+        <div class="print-gallery" id="print-gallery"><p>Loading the pictures...</p></div>
+      </section>
+
+    </main>
+
+    <!-- DIVIDER: vertical stitch strip between the content and the right sidebar -->
+    <div class="divider divider-right"></div>
+
+    <!-- RIGHT SIDEBAR: icon links (filled by script.js) -->
+    <aside class="rightbar" id="rightbar"></aside>
+
+  </div>
+
+  <!-- The overlay: the greyed-out background and the open book in the centre -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loads the page-building code, at the end so the elements exist first -->
+  <script src="script.js?v=5"></script>
+  <script src="library.js?v=8"></script>
+</body>
+</html>

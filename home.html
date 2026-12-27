@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 
   <!-- Our stylesheet for the whole site -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=14">
 
   <title>Home - Remnants of a Soul</title>
 </head>
@@ -20,33 +20,35 @@
 
     <!-- LEFT SIDEBAR: page links (filled by script.js) -->
     <nav class="sidebar" id="sidebar"></nav>
-
     <!-- DIVIDER: vertical stitch strip between the left sidebar and the content -->
     <div class="divider divider-left"></div>
 
     <!-- CENTRE: the page's own content -->
     <main class="content">
-      <h1>Home</h1>
 
-      <!-- BLOCK 1: intro paragraph (placeholder for now) -->
-      <section class="block">
+      <!-- BLOCK 1: welcome box with the big title and the intro paragraph (placeholder for now) -->
+      <section class="block welcome-box">
+        <p class="welcome-title">Welcome</p>
         <p>Placeholder: a longer paragraph about why I made this website and what inspired it.</p>
       </section>
 
       <!-- BLOCK 2 and 3: book of the week and print of the week, side by side -->
       <div class="block-row">
-        <section class="block">
+        <section class="block checker-box">
           <h2>Book of the week</h2>
-          <p>Placeholder: the book and a line about it.</p>
+          <!-- A miniature shelf showing only the book of the week.
+               data-books lists the book numbers to show, counting from 0 in the books list in library.js:
+               data-books="0" shows the first book, data-books="3" shows the fourth book. -->
+          <div class="mini-shelf" id="shelf" data-books="0"></div>
         </section>
-        <section class="block">
+        <section class="block checker-box">
           <h2>Print of the week</h2>
           <p>Placeholder: the 3D print and a line about it.</p>
         </section>
       </div>
 
       <!-- BLOCK 4: today's diary entry (placeholder for now) -->
-      <section class="block">
+      <section class="block checker-box">
         <h2>Diary entry of the day</h2>
         <p>Placeholder: today's diary entry goes here.</p>
       </section>
@@ -60,7 +62,31 @@
 
   </div>
 
+  <!-- The overlay: the greyed-out background and the open book in the centre -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The overlay for opening the book, used by the miniature shelf -->
   <!-- Loads the page-building and dot-drawing code, at the end so the elements exist first -->
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
+  <script src="library.js?v=8"></script>
 </body>
 </html>

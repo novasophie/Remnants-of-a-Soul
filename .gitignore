@@ -1,0 +1,4 @@
+# Private settings and logs for the printer camera: never put these on GitHub
+print-camera-config.txt
+print-camera-log.txt
+ffmpeg-error.txt
