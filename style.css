@@ -1,14 +1,166 @@
+/* ---------- BASE ---------- */
 
+/* Remove default margins and padding, and include borders in element sizes */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-
-
+/* The page background, with the window centred on top of it */
 body {
-    text-align: center;
-    font-family: 'Arial';
-    background: rgb(108, 198, 198);
-    color: rgb(58, 13, 13);
+  font-family: Galmuri11;
+  height: 100vh;
+  display: flex;
+  align-items: center;       /* centres the window vertically */
+  justify-content: center;   /* centres the window horizontally */
+  background: #031929;       /* the colour visible around the window */
 }
 
-img {
+
+/* ---------- WINDOW (the framed box) ---------- */
+
+/* The window: the frame is drawn with background strips, and the content sits inside the padding */
+.layout {
+  display: grid;
+  grid-template-columns: 25% 1fr 25%;
+  grid-template-rows: 1fr;
+  width: 80vw;
+  max-width: 1000px;
+  height: 80vh;
+  max-height: 700px;
+
+  padding: 10px;                 /* the frame's thickness, the content sits inside it */
+
+  /* Four frame strips: top, bottom, left, right */
+  background-image:
+    url("stripe.gif"),           /* top */
+    url("stripe.gif"),           /* bottom */
+    url("stripe-vertical.gif"),  /* left */
+    url("stripe-vertical.gif");  /* right */
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-position: top left, bottom left, top left, top right;
+  background-size: auto 10px, auto 10px, 10px auto, 10px auto;   /* 20px = frame thickness */
+  image-rendering: pixelated;    /* keeps pixel art sharp */
+}
+
+
+/* ---------- LEFT SIDEBAR ---------- */
+
+.sidebar {
+  grid-column: 1;
+  grid-row: 1;
+  background: #033860;
+  color: rgb(255, 255, 255);
+  padding: 20px;
+}
+.sidebar h2 { margin-bottom: 20px; }
+.sidebar a {
+  display: block;
+  color: #857885;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 6px;
+}
+.sidebar a:hover { background: #AFD0BF; }
+.sidebar a.active { background: #AFD0BF; }
+
+
+/* ---------- CENTRE CONTENT ---------- */
+
+.content {
+  background: #087CA7;
+  position: relative;        /* lets the dots sit inside this area */
+  z-index: 0;                /* keeps the dots behind the text */
+  grid-column: 2;
+  grid-row: 1;
+  padding: 30px;
+  overflow-y: auto;          /* scrolls if the content is taller than the window */
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #090955;
+  opacity: 0.2;
+  pointer-events: none;      /* clicks go through the dots */
+  z-index: -1;               /* behind the text */
+}
+
+
+/* ---------- RIGHT SIDEBAR ---------- */
+
+.rightbar {
+  grid-column: 3;
+  grid-row: 1;
+  background: #857885;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;    /* stacks the icons vertically */
+  align-items: center;
+  gap: 20px;
+}
+.rightbar a { font-size: 26px; text-decoration: none; }
+
+
+/* ---------- MENU ICON (narrow screens only) ---------- */
+
+.menu-icon { display: none; }
+
+
+/* ---------- NARROW SCREENS (700px wide or less) ---------- */
+
+@media (max-width: 700px) {
+
+  /* The window fills almost the whole screen */
+  .layout {
+    width: 95vw;
+    height: 95vh;
+    max-width: none;
+    max-height: none;
+    grid-template-columns: 1fr;   /* content uses the full width */
+  }
+  .content {
+    grid-column: 1;
+  }
+
+  /* Hide the right sidebar on small screens */
+  .rightbar {
+    display: none;
+  }
+
+  /* Left sidebar floats over the page as a thin strip */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 16px;               /* the thin line */
+    padding: 20px 0;
+    overflow: hidden;          /* hides the links while it's thin */
+    white-space: nowrap;
+    z-index: 10;
+    transition: width 0.3s ease, padding 0.3s ease;
+  }
+
+  /* Expands on hover */
+  .sidebar:hover {
     width: 200px;
+    padding: 20px;
+  }
+
+  .menu-icon {
+    display: block;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Hide the links and heading while the sidebar is thin */
+  .sidebar > h2,
+  .sidebar > a {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .sidebar:hover > h2,
+  .sidebar:hover > a {
+    opacity: 1;
+  }
 }

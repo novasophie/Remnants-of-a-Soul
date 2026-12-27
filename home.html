@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character set and responsive scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Pixel font (Galmuri), loaded from the web before our own stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+
+  <!-- Our stylesheet for the whole site -->
+  <link rel="stylesheet" href="style.css">
+
+  <title>Home - Remnants of a Soul</title>
+</head>
+<body>
+
+  <!-- The window: a framed box in the middle of the background -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR: page links (filled by script.js) -->
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <!-- CENTRE: the page's own content -->
+    <main class="content">
+      <h1>Home</h1>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR: icon links (filled by script.js) -->
+    <aside class="rightbar" id="rightbar"></aside>
+
+  </div>
+
+  <!-- Loads the page-building and dot-drawing code, at the end so the elements exist first -->
+  <script src="script.js"></script>
+</body>
+</html>
