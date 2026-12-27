@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character set and responsive scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Pixel font (Galmuri), loaded from the web before our own stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+
+  <!-- The serif font for the poems, loaded from a CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/index.css">
+
+  <!-- Our stylesheet for the whole site -->
+  <link rel="stylesheet" href="style.css?v=39">
+
+  <title>Poems - Remnants of a Soul</title>
+</head>
+<body>
+
+  <!-- The way back to the front page -->
+  <a class="poems-back" href="index.html">go back to home</a>
+
+  <!-- THE ROOM: this page is only the book, with nothing else around it -->
+  <main class="poem-room">
+
+    <!--
+    THE POEM BOOK
+    The poems come from poems/fragments.json. script.js builds the pages: the picture, the cover,
+    the tag page, then the poems, as many pages as each one needs.
+    Click the right page to turn forward, the left page to turn back, or use the arrow keys.
+    -->
+    <div class="poem-book" id="poem-book">
+      <p class="poem-loading">Opening the book...</p>
+    </div>
+
+  </main>
+
+  <!-- script.js fills these with the sidebars. This page does not show them, so they stay hidden. -->
+  <nav class="sidebar" id="sidebar" hidden></nav>
+  <aside class="rightbar" id="rightbar" hidden></aside>
+
+  <!-- The overlay used by the library. It stays hidden on this page. -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loads the page-building code, at the end so the elements exist first -->
+  <script src="script.js?v=38"></script>
+  <script src="library.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-12-27",
+    "title": "The first entry",
+    "time": "20:02",
+    "text": "This is an example entry, so you can see how the diary looks.\n\nTo add your own, copy this block, change the date, title and text, and put a comma between the blocks. Dates are written as YEAR-MONTH-DAY, like 2026-12-27.\n\nSeparate paragraphs with an empty line, like this one."
+  },
+
+  {
+    "date": "2026-12-27",
+    "title":"Websiteeeesss",
+    "time": "20:03",
+    "text": "hellooooooooo, ive been building this website all day and im sooo tireddddd agggghhhhh!!!!"
+  }
+]

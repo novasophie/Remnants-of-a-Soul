@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character set and responsive scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Pixel font (Galmuri), loaded from the web before our own stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+
+  <!-- Our stylesheet for the whole site -->
+  <link rel="stylesheet" href="style.css?v=39">
+
+  <title>Diary - Remnants of a Soul</title>
+</head>
+<body>
+
+  <!-- The window: a framed box in the middle of the background -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR: page links and the cat (filled by script.js) -->
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <!-- DIVIDER: vertical stitch strip between the left sidebar and the content -->
+    <div class="divider divider-left"></div>
+
+    <!-- CENTRE: the page's own content -->
+    <main class="content">
+
+  <!--
+  HOW TO ADD A DIARY ENTRY (no code changes needed)
+  All entries live in diary/entries.json. Open that file in any text editor.
+  1. Copy one whole block, from { to }.
+  2. Change its values:
+     "date":    the day, written YEAR-MONTH-DAY, e.g. "2026-12-27"
+     "time":   optional, 24-hour HH:MM, e.g. "20:02". Entries from the same day show newest first by this time.
+     "title":  the heading of the entry
+     "text":   the text. Leave an empty line between paragraphs by writing \n\n inside the quotes.
+     "images": optional list of picture paths, e.g. ["assets/diary/cat.jpg"]. Put the pictures in the assets/diary folder.
+  3. Put a comma after the } of every block except the last one.
+  4. Save the file and reload the page.
+  Inside "text", write \" for quotation marks. JSON files cannot hold comments, so these notes are here and in script.js.
+  -->
+      <!-- TOP BAR: go to a date, or search the entries. The entries come from diary/entries.json -->
+      <section class="block checker-box">
+        <h2>My diary</h2>
+        <div class="diary-tools">
+          <label>Go to a date
+            <input type="date" id="diary-date">
+          </label>
+          <label>Search
+            <input type="search" id="diary-search" placeholder="a word or phrase">
+          </label>
+        </div>
+        <p id="diary-status" class="diary-status"></p>
+      </section>
+
+      <!-- THE ENTRIES: newest first, filled by script.js -->
+      <section class="block checker-box">
+        <div id="diary-entries"><p>Loading the diary...</p></div>
+      </section>
+
+    </main>
+
+    <!-- DIVIDER: vertical stitch strip between the content and the right sidebar -->
+    <div class="divider divider-right"></div>
+
+    <!-- RIGHT SIDEBAR: icon links (filled by script.js) -->
+    <aside class="rightbar" id="rightbar"></aside>
+
+  </div>
+
+  <!-- The overlay: the greyed-out background and the open book in the centre -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loads the page-building code, at the end so the elements exist first -->
+  <script src="script.js?v=38"></script>
+  <script src="library.js?v=10"></script>
+</body>
+</html>

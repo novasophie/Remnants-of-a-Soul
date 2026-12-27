@@ -240,7 +240,7 @@ body {
   padding: 4px 8px;
   color: #033860;
   background: repeating-linear-gradient(
-    to bottom, #AFD0BF 0 1px, #857885 1px 2px   /* the pinstripes */
+    to bottom, #AFD0BF 0 2px, #857885 2px 4px   /* the pinstripes */
   );
   border-bottom: 2px solid #033860;
 }
@@ -302,6 +302,7 @@ body {
 @media (max-width: 700px) {
   .about-row {
     flex-direction: column;
+    align-items: stretch;
   }
   .about-side {
     flex: none;
@@ -664,7 +665,7 @@ body {
   padding: 4px 8px;
   color: #033860;
   background: repeating-linear-gradient(
-    to bottom, #AFD0BF 0 1px, #857885 1px 2px   /* the pinstripes */
+    to bottom, #AFD0BF 0 2px, #857885 2px 4px   /* the pinstripes */
   );
   border-bottom: 2px solid #033860;
 }
@@ -824,4 +825,266 @@ body {
   margin-top: 4px;
   text-align: center;
   font-size: 11px;
+}
+
+
+/* ---- The diary page ---- */
+.diary-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 10px 0;
+}
+
+.diary-tools label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diary-tools input {
+  font: inherit;
+  font-weight: bold;
+  color: #033860;
+  background: #AFD0BF;
+  border: 3px solid #033860;
+  padding: 4px 6px;
+  min-width: 180px;
+}
+
+.diary-status {
+  min-height: 1.4em;
+  font-style: italic;
+}
+
+.diary-entry {
+  border-bottom: 2px dashed #033860;
+  padding: 10px 0 14px;
+}
+
+.diary-entry:last-child {
+  border-bottom: none;
+}
+
+.diary-entry h3 {
+  margin: 0 0 4px;
+}
+
+.diary-date {
+  margin: 0 0 8px;
+  opacity: 0.8;
+}
+
+/* Pictures inside a diary entry */
+.diary-image {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 8px 0;
+  border: 4px solid #033860;
+}
+
+
+/* ---------- THE POEM BOOK (poems.html) ---------- */
+/* The elements hidden by the HTML stay hidden, whatever the other rules say */
+[hidden] { display: none !important; }
+
+/* The way back to the front page, in the top left corner */
+.poems-back {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  padding: 6px 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #033860;
+  background: #7c8781;
+  border: 2px solid #033860;
+  text-decoration: none;
+}
+.poems-back:hover { background: #AFD0BF; }
+
+/* The room: the whole page is the book, centred. The book keeps one fixed size on every screen. */
+.poem-room {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 24px 16px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.poem-book { display: flex; flex-direction: column; align-items: center; }
+.poem-loading { text-align: center; font-size: 18px; }
+
+/* The open book: a navy frame, two pages and a navy spine between them, tilted a little */
+.poem-stage { display: flex; justify-content: center; transform: rotate(-2deg); }
+.poem-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;                      /* the gap shows the navy spine */
+  width: 900px;
+  height: 600px;
+  background: #033860;
+  border: 10px solid #033860;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(3, 56, 96, 0.35), 0 0 0 2px #857885;
+  box-sizing: border-box;
+}
+.poem-page {
+  background: #e4f1ea;           /* the page colour: a pale version of the mint */
+  color: #033860;
+  padding: 30px 34px;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;              /* text that does not fit goes to the next page */
+  cursor: pointer;               /* clicking a page turns the book */
+}
+.poem-left { background: #dbe9e1; }
+.poem-cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.poem-cover h3 { font-size: 34px; font-weight: 600; }
+
+/* The one picture, on the first left-hand page */
+.picture-placeholder {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #033860;
+  font-size: 18px;
+  font-style: italic;
+  border: 2px dashed #033860;
+  background: repeating-linear-gradient(45deg, #AFD0BF 0 8px, #7c8781 8px 16px);
+}
+
+/* The poem text */
+.poem-title { margin: 0 0 10px; font-size: 26px; font-weight: 600; }
+.poem-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.poem-chip {
+  padding: 1px 9px;
+  border: 1.5px solid #033860;
+  border-radius: 999px;          /* rounded tags, like the tags in the reference */
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 600;
+  background: #AFD0BF;
+  color: #033860;
+}
+.poem-chip-trope { background: #857885; color: #ffffff; }
+.poem-chip-lost { background: #033860; color: #AFD0BF; }   /* its own tag: the lost pieces */
+.poem-line { font-size: 16px; line-height: 1.6; }
+.poem-gap { height: 0.8em; }
+.poem-note-line { font-size: 14px; font-style: italic; line-height: 1.5; }
+
+/* The tag page */
+.poem-label { margin: 14px 0 6px; font-size: 17px; font-weight: 600; }
+.poem-small { font-size: 15px; line-height: 1.55; }
+.poem-hint { color: #857885; margin-top: 16px; font-style: italic; }
+
+/* The buttons under the book */
+.poem-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 900px;
+  margin-top: 22px;
+}
+.poem-nav button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 16px;
+  background: #7c8781;
+  color: #033860;
+  border: 2px solid #033860;
+  cursor: pointer;
+}
+.poem-nav button:disabled { opacity: 0.4; cursor: default; }
+.poem-count { font-size: 15px; font-style: italic; }
+
+/* Narrow screens: the whole book is shrunk to fit, but keeps its layout */
+@media (max-width: 960px) {
+  .poem-book { zoom: 0.6; }
+}
+
+/* ---------- PAGE TURNS ---------- */
+.poem-spread { position: relative; perspective: 2200px; }
+.poem-leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; z-index: 3; }
+.poem-leaf-forward { left: 50%; transform-origin: left center; }
+.poem-leaf-backward { left: 0; transform-origin: right center; }
+.poem-face { position: absolute; top: 0; left: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.poem-face > .poem-page { width: 100%; height: 100%; }
+.poem-face-back { transform: rotateY(180deg); }
+
+/* ---------- FIRST PAGE COPYRIGHT ---------- */
+.poem-first-page { display: flex; flex-direction: column; }
+.poem-foot { margin: auto 0 0; font-size: 11px; color: #033860; text-align: center; }
+
+/* ---------- COVER COPYRIGHT (pinned to the bottom, nothing else moves) ---------- */
+.poem-cover { position: relative; }
+.poem-foot { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0; }
+
+/* ---------- POEMS ENTRANCE: the rest of the page fades out, the book fades in and grows ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 400ms ease-out both poem-page-fade-out; }
+::view-transition-new(root) { animation: 500ms ease-in both poem-page-fade-in; }
+@keyframes poem-page-fade-out { to { opacity: 0; } }
+@keyframes poem-page-fade-in { from { opacity: 0; } }
+
+/* The book itself, once it has been built and is on the page */
+.poem-book { transform-origin: center; will-change: transform, opacity; animation: poem-book-grow 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes poem-book-grow {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), .poem-book { animation: none; }
+}
+
+/* ---------- FITS THE SCREEN: on shorter windows the book shrinks, so nothing sits above the top edge ---------- */
+@media (max-height: 700px) { .poem-book { zoom: 0.9; } }
+@media (max-height: 600px) { .poem-book { zoom: 0.8; } }
+@media (max-height: 500px) { .poem-book { zoom: 0.7; } }
+
+/* ---------- PAPER NOTES UNDER THE BOOK: behind the pages, over the book's border, the same on every page ---------- */
+.poem-stage { position: relative; }
+.poem-spread > .poem-page { position: relative; z-index: 1; }
+.poem-note {
+  position: absolute;
+  bottom: -30px;
+  width: 170px;
+  height: 42px;
+  box-sizing: border-box;
+  z-index: 0;
+  border: 1.5px solid #033860;
+  border-top-width: 7px;
+  background: repeating-linear-gradient(to bottom, transparent 0 13px, rgba(3, 56, 96, 0.2) 13px 14px), #EEF5F0;
+  box-shadow: 2px 3px 5px rgba(3, 56, 96, 0.3);
+}
+.poem-note-mood { border-top-color: #AFD0BF; }
+.poem-note-trope { border-top-color: #857885; }
+.poem-note-lost { border-top-color: #033860; }
+
+/* ---------- THE COPYRIGHT ON THE NAVY NOTE: shows in the strip below the book on every page ---------- */
+.poem-note { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 3px; }
+.poem-note-text { font-size: 12px; line-height: 1; color: #033860; white-space: nowrap; }
+
+/* ---------- THE CLOSED COVER: the navy cover the book opens from ---------- */
+.poem-book-cover {
+  background: #033860;
+  color: #AFD0BF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 600;
+  border-radius: 0 14px 14px 0;
 }
