@@ -3,14 +3,9 @@
 //    cover:  the cover photo file, e.g. "assets/cover-dune.jpg" (null for now, so the title shows instead)
 //    notes:  your thoughts, shown on the back of the book when it is clicked
 const books = [
-  { title: "Placeholder title 1", cover: null, notes: "Placeholder notes for book 1." },
-  { title: "Placeholder title 2", cover: null, notes: "Placeholder notes for book 2." },
-  { title: "Placeholder title 3", cover: null, notes: "Placeholder notes for book 3." },
-  { title: "Placeholder title 4", cover: null, notes: "Placeholder notes for book 4." },
-  { title: "Placeholder title 5", cover: null, notes: "Placeholder notes for book 5." },
-  { title: "Placeholder title 6", cover: null, notes: "Placeholder notes for book 6." },
-  { title: "Placeholder title 7", cover: null, notes: "Placeholder notes for book 7." },
-  { title: "Placeholder title 8", cover: null, notes: "Placeholder notes for book 8." },
+  { title: "White Nights", cover: "assets/whitenight.jpg", notes: "Placeholder notes for book 1." },
+  { title: "Animal Farm", cover: "assets/animalfarm.jpg", notes: "Placeholder notes for book 2." },
+  { title: "Metamorphosis", cover: "assets/metamorphosis.jpg", notes: "Placeholder notes for book 3." },
 ];
 
 // 2. The colours of the covers that have no photo. They repeat in this order.
