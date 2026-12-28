@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 
   <!-- Our stylesheet for the whole site -->
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=41">
 
   <title>My 3d prints - Remnants of a Soul</title>
 </head>
@@ -27,13 +27,26 @@
     <!-- CENTRE: the page's own content -->
     <main class="content">
 
-      <!-- BLOCK: the pictures from the printer camera. script.js fills this list from assets/prints/index.json -->
+      <!-- BOX 1: the finished prints. script.js fills the gallery from assets/done/index.json -->
       <section class="block checker-box">
-        <h2>My 3d prints</h2>
-        <p>A picture from my X2D printer every hour, newest first.<br><br>
+        <h2>Finished prints</h2>
+        <p>The prints I have finished. Swipe left or right, or use the arrows. The newest one is first.</p>
+        <div class="done-gallery" id="done-gallery"><p>Loading the finished prints...</p></div>
+      </section>
+
+      <!-- BOX 2: the pictures from the printer camera. script.js fills these from assets/prints/index.json -->
+      <section class="block checker-box">
+        <h2>Pictures from my printer</h2>
+        <p>A picture from my X2D printer every hour. The older pictures are in the archive below.<br><br>
         If no pictures are updated in an hour, its likely my laptop is off or the printer is off.</p><br>
         <p id="next-print" class="next-print">Next picture: checking...</p>
         <div class="print-gallery" id="print-gallery"><p>Loading the pictures...</p></div>
+
+        <!-- The archive stays closed until someone clicks it. script.js fills the pictures inside. -->
+        <details class="print-archive" id="print-archive" hidden>
+          <summary>Archive</summary>
+          <div class="print-gallery" id="print-archive-list"></div>
+        </details>
       </section>
 
     </main>
@@ -69,7 +82,7 @@
   </div>
 
   <!-- Loads the page-building code, at the end so the elements exist first -->
-  <script src="script.js?v=38"></script>
+  <script src="script.js?v=41"></script>
   <script src="library.js?v=10"></script>
 </body>
 </html>

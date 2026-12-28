@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 
   <!-- Our stylesheet for the whole site -->
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=41">
 
   <title>Remnants of a Soul</title>
 </head>
@@ -37,7 +37,30 @@
 
   </div>
 
+  <!-- The overlay: the greyed-out background and the open book in the centre -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Loads the page-building and dot-drawing code, at the end so the elements exist first -->
-  <script src="script.js?v=38"></script>
+  <script src="script.js?v=41"></script>
+  <script src="library.js?v=10"></script>
 </body>
 </html>

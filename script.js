@@ -20,7 +20,7 @@ const icons = [
 const siteUrl = "https://novasophie.github.io/Remnants-of-a-Soul/";
 
 // The code other people paste into their own site to show your button and link it to yours
-const linkCode = `<a href="${siteUrl}"><img src="${siteUrl}/assets/button.gif" width="88" height="31" alt="Link me! button"></a>`;
+const linkCode = `<a href="${siteUrl}"><img src="${siteUrl}assets/button.gif" width="88" height="31" alt="Link me! button"></a>`;
 
 // 3. The file that is open right now
 const currentFile = window.location.pathname.split("/").pop() || "index.html";
@@ -99,6 +99,8 @@ async function showPage(url, addToHistory) {
   // Build any shelves on the new page (library.js defines this)
   if (typeof buildShelves === "function") buildShelves();
   buildPrintGallery();
+  buildDoneGallery();
+  buildRecentPrint();
   buildDiary();
   buildHomeDiary();
   buildPoems();
@@ -154,11 +156,35 @@ async function showNextPrint() {
   countdownTimer = setInterval(tick, 1000);
 }
 
+// Escapes text before it goes into HTML, so a title can never break the page
+function printEsc(text) {
+  return String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+
+// The label for one picture: 2026-12-27_15-00.jpg (or archive/...) becomes "2026-12-27 15:00"
+function printLabel(name) {
+  const [day, time] = name.replace("archive/", "").replace(".jpg", "").split("_");
+  return `${day} ${(time || "").replace("-", ":")}`;
+}
+
+// One picture of the printer, with its time under it
+function printFigure(name) {
+  const label = printLabel(name);
+  return `<figure class="print-item">
+    <img src="assets/prints/${name}" alt="Printer camera picture from ${label}" loading="lazy">
+    <figcaption>${label}</figcaption>
+  </figure>`;
+}
+
+// The printer's pictures. index.json lists the newest picture first, then the archive.
+// The page shows only the newest one; the older ones stay in the closed Archive box until someone opens it.
 async function buildPrintGallery() {
   const gallery = document.getElementById("print-gallery");
   if (!gallery) return;
   showNextPrint();
 
+  const archive = document.getElementById("print-archive");
+  const archiveList = document.getElementById("print-archive-list");
   try {
     const response = await fetch("assets/prints/index.json");
     if (!response.ok) throw new Error("No list yet");
@@ -166,24 +192,112 @@ async function buildPrintGallery() {
 
     if (names.length === 0) {
       gallery.innerHTML = "<p>No pictures yet.</p>";
+      if (archive) archive.hidden = true;
       return;
     }
 
-    gallery.innerHTML = names.map(name => {
-      // The file name is the date and time: 2026-12-27_15-00.jpg becomes "2026-12-27 15:00"
-      const [day, time] = name.replace(".jpg", "").split("_");
-      const label = `${day} ${time.replace("-", ":")}`;
-      return `<figure class="print-item">
-        <img src="assets/prints/${name}" alt="Printer camera picture from ${label}" loading="lazy">
-        <figcaption>${label}</figcaption>
-      </figure>`;
-    }).join("");
+    gallery.innerHTML = printFigure(names[0]);
+    const older = names.slice(1);
+    if (archive) {
+      archive.hidden = older.length === 0;
+      archive.querySelector("summary").textContent = `Archive (${older.length} ${older.length === 1 ? "picture" : "pictures"})`;
+      archiveList.innerHTML = older.map(printFigure).join("");
+    }
   } catch (error) {
     gallery.innerHTML = "<p>The pictures can't be loaded here. Open the site with Live Server or on your website.</p>";
   }
 }
 
+// HOW TO ADD A FINISHED PRINT (no code changes needed)
+// All finished prints are listed in assets/done/index.json. Open that file in any text editor.
+// 1. Put the photo in the assets/done folder. Photos are cropped to 4:3 in the gallery.
+// 2. In index.json, copy one whole block, from { to }, and paste it at the TOP of the list, right after the [.
+//    The first block is the newest: it is the one shown under "Recent Prints" on the home page.
+// 3. Change its values:
+//    "file":  the photo's exact file name, e.g. "my-print.jpg"
+//    "title": the first line under the photo
+//    "text":  optional, a second line
+//    "date":  optional, e.g. "2026-12-28"
+// 4. Put a comma after the } of every block except the last one, and none after the last value inside a block.
+// 5. Save the file and reload the page.
+// Example of a list with two prints:
+//   [
+//     { "file": "my-print.jpg", "title": "first line", "text": "second line", "date": "2026-12-28" },
+//     { "file": "printducks.jpg", "title": "the army is groooowwwinggggg" }
+//   ]
+
+// Finished prints: assets/done/index.json lists them, newest first
+async function loadDonePrints() {
+  const response = await fetch("assets/done/index.json");
+  if (!response.ok) throw new Error("No finished prints yet");
+  return response.json();
+}
+
+// The swipeable gallery of finished prints on the prints page. Swipe, or use the arrows.
+async function buildDoneGallery() {
+  const box = document.getElementById("done-gallery");
+  if (!box) return;
+
+  let items;
+  try {
+    items = await loadDonePrints();
+  } catch (error) {
+    box.innerHTML = "<p>Finished prints can't be loaded here.</p>";
+    return;
+  }
+  if (items.length === 0) {
+    box.innerHTML = "<p>No finished prints yet.</p>";
+    return;
+  }
+
+  const slides = items.map(item =>
+    `<figure class="done-slide">
+      <img src="assets/done/${printEsc(item.file)}" alt="${printEsc(item.title)}" loading="lazy">
+      <figcaption>${printEsc(item.title)}${item.text ? "<br>" + printEsc(item.text) : ""}${item.date ? "<br>" + printEsc(item.date) : ""}</figcaption>
+    </figure>`
+  ).join("");
+  const nav = items.length > 1
+    ? `<div class="done-nav"><button class="done-prev" aria-label="Previous print">◀</button><span class="done-count"></span><button class="done-next" aria-label="Next print">▶</button></div>`
+    : "";
+  box.innerHTML = `<div class="done-track">${slides}</div>${nav}`;
+
+  const track = box.querySelector(".done-track");
+  const count = box.querySelector(".done-count");
+  const update = () => {
+    if (!count) return;
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    count.textContent = `${index + 1} / ${items.length}`;
+  };
+  track.addEventListener("scroll", update, { passive: true });
+  const prevButton = box.querySelector(".done-prev");
+  const nextButton = box.querySelector(".done-next");
+  if (prevButton) prevButton.addEventListener("click", () => track.scrollBy({ left: -track.clientWidth, behavior: "smooth" }));
+  if (nextButton) nextButton.addEventListener("click", () => track.scrollBy({ left: track.clientWidth, behavior: "smooth" }));
+  update();
+}
+
+// The home page's "Recent Prints": the newest finished print, linked to the prints page.
+// If there are no finished prints yet, the picture that is already on the page stays.
+async function buildRecentPrint() {
+  const box = document.getElementById("recent-print");
+  if (!box) return;
+
+  let items;
+  try {
+    items = await loadDonePrints();
+  } catch (error) {
+    return;
+  }
+  if (items.length === 0) return;
+
+  const newest = items[0];
+  box.innerHTML = `<a href="prints.html"><img src="assets/done/${printEsc(newest.file)}" alt="${printEsc(newest.title)}" style="width: 100%; height: auto;"></a>` +
+    `<p>${printEsc(newest.title)}${newest.text ? "<br>" + printEsc(newest.text) : ""}</p>`;
+}
+
 buildPrintGallery();
+buildDoneGallery();
+buildRecentPrint();
 
 // HOW TO ADD A DIARY ENTRY (no code changes needed)
 // All entries live in diary/entries.json. Open that file in any text editor.
@@ -496,7 +610,7 @@ async function buildPoems() {
   cover.append(
     poemEl("h3", "", "Fractions of a Soul"),
     poemEl("p", "poem-small", "poems and fragments"),
-    poemEl("p", "poem-small poem-hint", "click here to turn o a new page...")
+    poemEl("p", "poem-small poem-hint", "click here to turn to a new page...")
   );
 
   // The tag page: what the tags mean, and what the lost pieces are

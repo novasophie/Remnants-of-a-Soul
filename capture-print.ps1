@@ -70,8 +70,14 @@ for ($try = 1; $try -le $attempts -and -not $taken; $try++) {
 if (-not $taken) { Write-Log "No picture after $attempts tries"; exit 1 }
 Write-Log "Saved $name"
 
-# 3. Update the list the website reads: newest picture first
-$names = Get-ChildItem -Path $printsFolder -Filter *.jpg | Sort-Object Name -Descending | ForEach-Object { $_.Name }
+# 3. Keep only the newest picture in assets\prints. The older ones move to assets\prints\archive.
+#    index.json lists the newest picture first, then the archive pictures ("archive/...").
+$archiveFolder = Join-Path $printsFolder "archive"
+New-Item -ItemType Directory -Force -Path $archiveFolder | Out-Null
+$allPictures = Get-ChildItem -Path $printsFolder -Filter *.jpg | Sort-Object Name -Descending
+$allPictures | Select-Object -Skip 1 | ForEach-Object { Move-Item -LiteralPath $_.FullName -Destination (Join-Path $archiveFolder $_.Name) -Force }
+$archived = @(Get-ChildItem -Path $archiveFolder -Filter *.jpg | Sort-Object Name -Descending | ForEach-Object { "archive/" + $_.Name })
+$names = @(@($allPictures | Select-Object -First 1 | ForEach-Object { $_.Name }) + $archived)
 $json = ConvertTo-Json -InputObject @($names)
 [System.IO.File]::WriteAllText((Join-Path $printsFolder "index.json"), $json, (New-Object System.Text.UTF8Encoding $false))
 
