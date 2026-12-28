@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character set and responsive scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Pixel font (Galmuri), loaded from the web before our own stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+
+  <!-- Our stylesheet for the whole site -->
+  <link rel="stylesheet" href="style.css?v=43">
+
+  <title>Guestbook - Remnants of a Soul</title>
+</head>
+<body>
+
+  <!-- The window: a framed box in the middle of the background -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR: page links (filled by script.js) -->
+    <nav class="sidebar" id="sidebar"></nav>
+    <!-- DIVIDER: vertical stitch strip between the left sidebar and the content -->
+    <div class="divider divider-left"></div>
+
+    <!-- CENTRE: the page's own content -->
+    <main class="content">
+
+      <!-- BOX 1: the form. script.js sends it to the guestbook table in Supabase. -->
+      <section class="block checker-box">
+        <h2>Sign my guestbook</h2>
+        <p>Leave me a letter! I read every one before it shows up here, and I might answer.<br>
+        Everyone can see it afterwards, so please use a nickname and don't write anything private.</p>
+        <form class="guest-form" id="guest-form">
+          <label>Nickname
+            <input name="name" maxlength="40" required autocomplete="nickname">
+          </label>
+          <label>Your website (if you have one)
+            <input name="website" maxlength="190" inputmode="url" autocomplete="url" placeholder="https://">
+          </label>
+          <label>Favourite book
+            <input name="book" maxlength="80" required>
+          </label>
+          <label>Favourite animal
+            <input name="animal" maxlength="80" required>
+          </label>
+          <label class="guest-wide">Your comment
+            <textarea name="message" maxlength="1000" required></textarea>
+          </label>
+          <!-- A trap for spam bots. People never see this field. -->
+          <div class="guest-trap" aria-hidden="true">
+            <label>Leave this empty <input name="subject" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="guest-wide"><button class="guest-button" type="submit">Send letter</button></div>
+        </form>
+        <p class="guest-status" id="guest-status" role="status"></p>
+      </section>
+
+      <!-- BOX 2: the approved letters and the answers, newest first. Filled by script.js -->
+      <section class="block checker-box">
+        <h2>Letters</h2>
+        <div id="guest-letters"><p>Loading the letters...</p></div>
+      </section>
+
+    </main>
+
+    <!-- DIVIDER: vertical stitch strip between the content and the right sidebar -->
+    <div class="divider divider-right"></div>
+
+    <!-- RIGHT SIDEBAR: icon links (filled by script.js) -->
+    <aside class="rightbar" id="rightbar"></aside>
+
+  </div>
+
+  <!-- The overlay: the greyed-out background and the open book in the centre -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The overlay for opening the book, used by the miniature shelf -->
+  <!-- Loads the page-building and dot-drawing code, at the end so the elements exist first -->
+  <script src="script.js?v=43"></script>
+  <script src="library.js?v=10"></script>
+</body>
+</html>

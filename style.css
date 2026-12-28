@@ -1122,3 +1122,57 @@ body {
 .print-archive { margin-top: 16px; }
 .print-archive summary { cursor: pointer; }
 .print-archive .print-gallery { margin-top: 10px; }
+
+
+/* ---------- THE GUESTBOOK (guestbook.html and guestbook-admin.html) ---------- */
+.guest-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-top: 10px; }
+.guest-form label { display: flex; flex-direction: column; gap: 4px; }
+.guest-form .guest-wide { grid-column: 1 / -1; }
+.guest-form input,
+.guest-form textarea,
+.guest-answer {
+  width: 100%;
+  font: inherit;
+  color: #033860;
+  background: #AFD0BF;
+  border: 3px solid #033860;
+  padding: 4px 6px;
+}
+.guest-form textarea,
+.guest-answer { min-height: 80px; resize: vertical; }
+.guest-form ::placeholder { color: #033860; opacity: 0.6; }
+
+/* The trap for spam bots: moved out of sight, so people never see it */
+.guest-trap { position: absolute; left: -9999px; }
+
+.guest-button {
+  font: inherit;
+  color: #033860;
+  background: #AFD0BF;
+  border: 3px solid #033860;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+.guest-button:hover { background: #e4f1ea; }
+.guest-button:disabled { opacity: 0.5; cursor: default; }
+.guest-status { min-height: 1.4em; margin-top: 8px; font-style: italic; }
+
+/* The letters */
+.guest-letter { padding: 10px 0 14px; border-bottom: 2px dashed #033860; overflow-wrap: anywhere; }
+.guest-letter:last-child { border-bottom: none; }
+.guest-website { display: block; width: fit-content; margin-top: 2px; color: inherit; }
+.guest-date { margin: 2px 0 8px; opacity: 0.8; }
+.guest-favourites { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.guest-favourites span { padding: 3px 7px; background: #AFD0BF; border: 2px solid #033860; }
+.guest-message { white-space: pre-line; line-height: 1.5; }
+.guest-reply { margin: 10px 0 0 16px; padding: 8px 10px; background: #AFD0BF; border-left: 5px solid #033860; }
+.guest-reply-name { margin-bottom: 4px; font-style: italic; }
+
+/* The hidden page */
+.guest-answer { margin-top: 10px; }
+.guest-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.guest-waiting { margin-bottom: 6px; padding: 3px 7px; width: fit-content; background: #033860; color: #AFD0BF; }
+
+@media (max-width: 700px) {
+  .guest-form { grid-template-columns: 1fr; }
+}

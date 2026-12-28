@@ -1,6 +1,6 @@
 # Remnants of a Soul
 
-My personal retro website: books, 3D prints, a diary and my poetry, in a pixel-style window.
+My personal retro website: books, 3D prints, a diary, my poetry and a guestbook, in a pixel-style window.
 It is built with plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
 **Live site:** https://novasophie.github.io/Remnants-of-a-Soul/
@@ -11,9 +11,10 @@ It is built with plain HTML, CSS and JavaScript, with no frameworks and no build
 2. [How to add new things](#how-to-add-new-things)
 3. [Previewing and publishing](#previewing-and-publishing)
 4. [The printer camera](#the-printer-camera)
-5. [What still needs refining](#what-still-needs-refining)
-6. [Files and folders](#files-and-folders)
-7. [Version history](#version-history)
+5. [The guestbook](#the-guestbook)
+6. [What still needs refining](#what-still-needs-refining)
+7. [Files and folders](#files-and-folders)
+8. [Version history](#version-history)
 
 ## What is on the site
 
@@ -26,6 +27,7 @@ It is built with plain HTML, CSS and JavaScript, with no frameworks and no build
 | My 3d prints | `prints.html` | A swipeable gallery of finished prints, and the newest printer camera picture with a countdown and an archive |
 | Diary | `diary.html` | All entries, newest first, with a date picker and a search |
 | Poems | `poems.html` | "Fractions of a Soul": a book on its own page with real page turns. Click a page or use the arrow keys. |
+| Guestbook | `guestbook.html` | A form for visitors, and the approved letters with my answers |
 
 Every page except Poems shares the same window: page links on the left, and the "Link me!" button, contact links
 and copyright line on the right. Both sidebars are built by `script.js`, so they only need changing in one place.
@@ -113,6 +115,11 @@ Open `library.js` and add a line to the `books` list at the top. Put the cover p
 
 Add a line to the `icons` list at the top of `script.js`, and put its small picture in `assets/`.
 
+### An answer in the guestbook
+
+Open `guestbook-admin.html` on the live site (it is not linked anywhere) and log in. There, letters can be approved,
+hidden, answered and deleted. New letters stay invisible to everyone else until they are approved.
+
 ### A whole new page
 
 1. Copy `about.html`, rename it, and change the `<title>` and everything inside `<main class="content">`.
@@ -153,6 +160,17 @@ recreate the task are at the top of the script. If a picture is missing, look at
 **Never publish these files.** They hold the printer's access code or details, and `.gitignore` keeps them off GitHub:
 `print-camera-config.txt`, `print-camera-log.txt`, `ffmpeg-error.txt`.
 
+## The guestbook
+
+Letters are stored in the table `guestbook` of the Supabase project "remnants-of-a-soul". The rules live in the database:
+visitors can only add letters and read approved ones, and only my own account can approve, answer and delete.
+
+- The login is under Authentication > Users in Supabase. A forgotten password is changed there too.
+- The key in `script.js` is a publishable key and may be public. Never put a `secret` or `service_role` key in this folder.
+- If 30 new letters are waiting within one hour, new ones are refused for a while. This stops spam floods.
+- Supabase pauses free projects after about a week without use. If the letters stop loading, press "Restore" in the
+  Supabase dashboard.
+
 ## What still needs refining
 
 ### To write
@@ -183,7 +201,8 @@ recreate the task are at the top of the script. If a picture is missing, look at
 ```
 index.html, home.html, ...   the pages
 style.css                    all styles
-script.js                    sidebars, page switching, prints, diary, poem book
+script.js                    sidebars, page switching, prints, diary, poem book, guestbook
+guestbook-admin.html, .js    the hidden page for approving and answering letters
 library.js                   the books list, the shelves and the opening animation
 capture-print.ps1            the hourly printer camera script
 diary/entries.json           diary entries
@@ -213,6 +232,7 @@ archive/                     old project pages, no longer linked
 | 0.0.11v | 2026-12-27 | Printer photo retries |
 | 0.0.12v | 2026-12-28 | Finished prints gallery, printer picture archive, newest print on the home page, this README; fix: books missing when coming from the front page |
 | 0.0.13v | 2026-12-28 | About page info list updated |
+| 0.0.14v | 2026-12-28 | Guestbook with answers and a hidden page to manage it |
 
 ---
 

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character set and responsive scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Pixel font (Galmuri), loaded from the web before our own stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+
+  <!-- Our stylesheet for the whole site -->
+  <link rel="stylesheet" href="style.css?v=43">
+
+  <title>Guestbook desk - Remnants of a Soul</title>
+
+  <!-- Keeps this page out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+  <!-- The window: a framed box in the middle of the background -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR: page links (filled by script.js) -->
+    <nav class="sidebar" id="sidebar"></nav>
+    <!-- DIVIDER: vertical stitch strip between the left sidebar and the content -->
+    <div class="divider divider-left"></div>
+
+    <!-- CENTRE: the page's own content -->
+    <main class="content">
+
+      <!-- The hidden page: log in to approve, answer and delete letters. It is not linked anywhere.
+           The database checks the account for every action, so finding this page is not enough to change anything. -->
+      <section class="block checker-box">
+        <h2>Guestbook desk</h2>
+        <form class="guest-form" id="desk-login">
+          <label>Email
+            <input name="email" type="email" required autocomplete="username">
+          </label>
+          <label>Password
+            <input name="password" type="password" required autocomplete="current-password">
+          </label>
+          <div class="guest-wide"><button class="guest-button" type="submit">Log in</button></div>
+        </form>
+        <button class="guest-button" id="desk-logout" type="button" hidden>Log out</button>
+        <p class="guest-status" id="desk-status" role="status"></p>
+      </section>
+
+      <section class="block checker-box" id="desk-box" hidden>
+        <h2>Letters</h2>
+        <div id="desk-letters"></div>
+      </section>
+
+    </main>
+
+    <!-- DIVIDER: vertical stitch strip between the content and the right sidebar -->
+    <div class="divider divider-right"></div>
+
+    <!-- RIGHT SIDEBAR: icon links (filled by script.js) -->
+    <aside class="rightbar" id="rightbar"></aside>
+
+  </div>
+
+  <!-- The overlay: the greyed-out background and the open book in the centre -->
+  <div class="book-overlay" id="overlay" hidden>
+    <div class="spread-stage">
+      <button class="overlay-close" id="close" aria-label="Close">X</button>
+      <div class="book-spread" id="spread">
+        <!-- The notes, on the right: ruled paper with the page edges stacked underneath -->
+        <div class="page-notes" id="notes-page"></div>
+        <!-- Bookmarks hanging out of the bottom of the book -->
+        <div class="bookmark bm-teal"></div>
+        <div class="bookmark bm-mauve"></div>
+        <div class="bookmark bm-mint"></div>
+        <!-- The cover: it turns over to the left -->
+        <div class="leaf" id="leaf">
+          <div class="leaf-front" id="cover-front"></div>
+          <div class="leaf-back" id="cover-back"></div>
+        </div>
+        <!-- The spine, down the middle of the book -->
+        <div class="book-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The overlay for opening the book, used by the miniature shelf -->
+  <!-- Loads the page-building and dot-drawing code, at the end so the elements exist first -->
+  <script src="script.js?v=43"></script>
+  <script src="library.js?v=10"></script>
+  <script src="guestbook-admin.js?v=1"></script>
+</body>
+</html>

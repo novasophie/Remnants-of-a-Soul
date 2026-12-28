@@ -7,6 +7,7 @@ const pages = [
   { file: "prints.html",    name: "My 3d prints" },
   { file: "diary.html",     name: "Diary" },
   { file: "poems.html",     name: "Poems" },
+  { file: "guestbook.html", name: "Guestbook" },
 ];
 
 // 2. The icons, shown in the right sidebar
@@ -104,6 +105,8 @@ async function showPage(url, addToHistory) {
   buildDiary();
   buildHomeDiary();
   buildPoems();
+  buildGuestbook();
+  if (typeof buildGuestbookAdmin === "function") buildGuestbookAdmin();   // only on the hidden page
 }
 
 document.getElementById("sidebar").addEventListener("click", event => {
@@ -769,3 +772,136 @@ if (!window.poemKeysAdded) {
 }
 
 buildPoems();
+
+
+// ---------- 13. THE GUESTBOOK ----------
+// The letters are stored in the Supabase project "remnants-of-a-soul", in the table "guestbook".
+// A new letter stays hidden until it is approved on the hidden page, guestbook-admin.html.
+// The key below is a PUBLISHABLE key. It is meant to be public: the database rules only let visitors
+// add letters and read approved ones. Never paste a "secret" or "service_role" key into this file.
+const GUESTBOOK = {
+  site: "https://dithqavuldpuzzdahcmh.supabase.co",
+  key: "sb_publishable_8fZeymKW8d2O0fCBH2Sujw_200aoX_t",
+};
+const GUESTBOOK_TABLE = GUESTBOOK.site + "/rest/v1/guestbook";
+
+// Builds an element. The text is set with textContent, so nothing a visitor types can run as code.
+function guestEl(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function guestDate(value) {
+  return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+
+// Adds https:// if it is missing. Returns "" for no website, and null if it is not a web address.
+function guestWebsite(text) {
+  const typed = text.trim();
+  if (!typed) return "";
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(typed) ? typed : "https://" + typed);
+    const isWeb = url.protocol === "https:" || url.protocol === "http:";
+    return isWeb && url.hostname.includes(".") && url.href.length <= 200 ? url.href : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// One letter: the nickname, the website, the date, the favourites, the comment, then Nova's answer
+function guestLetter(letter, showReply = true) {
+  const article = guestEl("article", "guest-letter");
+
+  article.append(guestEl("h3", "", letter.name));
+  const website = guestWebsite(letter.website || "");
+  if (website) {
+    // Shown without the "https://" and the last slash, so it is easier to read
+    const link = guestEl("a", "guest-website", website.replace(/^https?:\/\//, "").replace(/\/$/, ""));
+    link.href = website;
+    link.target = "_blank";
+    link.rel = "nofollow ugc noopener noreferrer";
+    article.append(link);
+  }
+  article.append(guestEl("p", "guest-date", guestDate(letter.created_at)));
+
+  const favourites = guestEl("p", "guest-favourites");
+  if (letter.favourite_book) favourites.append(guestEl("span", "", "Favourite book: " + letter.favourite_book));
+  if (letter.favourite_animal) favourites.append(guestEl("span", "", "Favourite animal: " + letter.favourite_animal));
+  if (favourites.childNodes.length) article.append(favourites);
+
+  article.append(guestEl("p", "guest-message", letter.message));
+
+  if (showReply && letter.reply) {
+    const reply = guestEl("div", "guest-reply");
+    reply.append(guestEl("p", "guest-reply-name", "Nova answered:"), guestEl("p", "guest-message", letter.reply));
+    article.append(reply);
+  }
+  return article;
+}
+
+async function buildGuestbook() {
+  const form = document.getElementById("guest-form");
+  const list = document.getElementById("guest-letters");
+  if (!form || !list) return;
+  const status = document.getElementById("guest-status");
+  const button = form.querySelector("button");
+  const field = name => form.elements[name].value.trim();
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const website = guestWebsite(field("website"));
+    if (website === null) {
+      status.textContent = "That website address doesn't look right. Fix it, or leave it empty.";
+      form.elements.website.focus();
+      return;
+    }
+    if (["name", "book", "animal", "message"].some(name => !field(name))) {
+      status.textContent = "Please fill in everything except the website.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      // "subject" is a trap: people can't see it, but spam bots fill it in. Their letters are not sent.
+      if (!field("subject")) {
+        const response = await fetch(GUESTBOOK_TABLE, {
+          method: "POST",
+          headers: { apikey: GUESTBOOK.key, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({
+            name: field("name"),
+            favourite_book: field("book"),
+            favourite_animal: field("animal"),
+            website: website || null,
+            message: field("message"),
+          }),
+        });
+        if (!response.ok) throw new Error("Not saved: " + response.status);
+      }
+      form.reset();
+      status.textContent = "Thank you! Your letter will show up here once I've read it.";
+    } catch (error) {
+      status.textContent = "Your letter couldn't be sent right now. Nothing you typed is lost, so please try again later.";
+    }
+    button.disabled = false;
+  });
+
+  try {
+    const columns = "id,created_at,name,website,favourite_book,favourite_animal,message,reply";
+    const response = await fetch(`${GUESTBOOK_TABLE}?select=${columns}&order=created_at.desc&limit=200`,
+      { headers: { apikey: GUESTBOOK.key } });
+    if (!response.ok) throw new Error("No letters");
+    const letters = await response.json();
+    if (letters.length === 0) {
+      list.replaceChildren(guestEl("p", "", "No letters yet. Yours could be the first!"));
+    } else {
+      list.replaceChildren(...letters.map(letter => guestLetter(letter)));
+    }
+  } catch (error) {
+    list.replaceChildren(guestEl("p", "", "The letters can't be loaded right now. Please try again later."));
+  }
+}
+
+buildGuestbook();
