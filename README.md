@@ -212,6 +212,7 @@ archive/                     old project pages, no longer linked
 | 0.0.10v | 2026-12-27 | Poem book with page turns, opening animation and paper notes; diary and home updates |
 | 0.0.11v | 2026-12-27 | Printer photo retries |
 | 0.0.12v | 2026-12-28 | Finished prints gallery, printer picture archive, newest print on the home page, this README; fix: books missing when coming from the front page |
+| 0.0.13v | 2026-12-28 | About page info list updated |
 
 ---
 
